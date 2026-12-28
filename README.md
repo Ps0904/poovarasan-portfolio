@@ -19,10 +19,12 @@ Double-click `index.html`.
 - **Add a skill:** put its logo in `assets/icons/`, then copy one of the `<li>` lines in the Skills section.
 - **Replace the résumé:** keep the file name `Poovarasan_P_Resume.pdf`. The current copy has the phone number removed, so remove it from the new one too.
 
-## Put it online
+## Live site
 
-Upload the whole folder to any static host, such as GitHub Pages, Netlify or Cloudflare Pages. No build command is needed.
+https://ps0904.github.io/poovarasan-portfolio/
 
-Then add your web address to the two commented lines near the top of `index.html`, so shared links show the preview image.
+GitHub Pages publishes the `main` branch. Push a change and the site updates by itself, usually within a few minutes.
+
+If the address changes, update the three lines that contain it near the top of `index.html`.
 
 Logos come from the Gil Barbara, Devicon, Simple Icons and Phosphor icon sets, and belong to their respective owners. The Geist font is used under the SIL Open Font License (`assets/fonts/LICENSE.txt`).
