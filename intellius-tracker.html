@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intellius Tracker | Poovarasan P</title>
+  <meta name="description" content="My work on Intellius Tracker: the first version of the Django API, and multi-monitor capture in the desktop app.">
+  <meta name="theme-color" content="#0b1122">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Intellius Tracker | Poovarasan P">
+  <meta property="og:description" content="My work on Intellius Tracker: the first version of the Django API, and multi-monitor capture in the desktop app.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- Interface icons used on this page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></symbol>
+  <symbol id="i-list" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8M40 72h176a8 8 0 0 0 0-16H40a8 8 0 0 0 0 16m176 112H40a8 8 0 0 0 0 16h176a8 8 0 0 0 0-16"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Poovarasan P</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#about">About</a>
+      <a class="cta" href="index.html#contact">Contact me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="case wrap">
+  <header>
+    <p class="meta">Self project</p>
+    <h1>Intellius Tracker</h1>
+    <p class="lead">Tracks a team’s work hours, attendance and leave, with a desktop app for Windows, macOS and Linux.</p>
+  </header>
+
+  <div class="split">
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Backend API and desktop app, with one teammate</dd></div>
+      <div><dt>Technologies</dt><dd>Django, Django REST Framework, PostgreSQL, Redis, Celery, Electron, TypeScript
+        <ul class="mini" aria-hidden="true">
+          <li><img src="assets/icons/django.svg" alt=""></li><li><img src="assets/icons/drf.svg" alt=""></li><li><img src="assets/icons/postgresql.svg" alt=""></li><li><img src="assets/icons/redis.svg" alt=""></li><li><img src="assets/icons/celery.svg" alt=""></li><li><img src="assets/icons/electron.svg" alt=""></li><li><img src="assets/icons/typescript.svg" alt=""></li>
+        </ul></dd></div>
+    </dl>
+
+    <div class="story">
+      <section>
+        <h2>The problem</h2>
+        <p>Time tracking goes wrong in small ways: the network drops, a second monitor is missed, or the same hour is counted twice.</p>
+      </section>
+      <section>
+        <h2>What I built</h2>
+        <ul class="did">
+          <li class="reveal"><span class="tile"><img src="assets/icons/django.svg" alt=""></span><div><h3>The first API</h3><p>I wrote the first version of the backend, covering accounts, attendance, leave and notifications.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/postgresql.svg" alt=""></span><div><h3>Offline time that adds up</h3><p>I worked on syncing time recorded without a network. It fills only the real gaps, so hours aren’t counted twice.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/electron.svg" alt=""></span><div><h3>Capture timing</h3><p>The desktop app takes one screenshot at a random moment in each interval, with a minimum gap between them.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/jwt.svg" alt=""></span><div><h3>Sign-in that lasts</h3><p>The desktop app and web portal now have separate refresh tokens, so using one no longer signs you out of the other.</p></div></li>
+        </ul>
+      </section>
+      <section class="hard reveal">
+        <h2>Getting every monitor right</h2>
+        <p>Windows can report the wrong ID for an external monitor, and Linux often reports none. Screens were missed or mixed up.</p>
+        <p>I match each screen by ID first, then by its shape, then by the system’s own order. Each capture is then placed where that monitor really sits on the desk.</p>
+      </section>
+      <p class="fine">This page covers my own work. The code is private, and customer and security details are left out.</p>
+    </div>
+  </div>
+
+  <a class="next" href="okr-platform.html"><span>Next project<b>Multi-tenant OKR SaaS Platform</b></span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+</main>
+<footer class="wrap end"><p>Poovarasan P, Virudhunagar, Tamil Nadu, India</p><a href="#main">Back to top</a></footer>
+</body>
+</html>

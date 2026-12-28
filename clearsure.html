@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearSure | Poovarasan P</title>
+  <meta name="description" content="My backend work on ClearSure: a fair queue for AI-guided video visits, and Stripe billing for exam packs.">
+  <meta name="theme-color" content="#0b1122">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ClearSure | Poovarasan P">
+  <meta property="og:description" content="My backend work on ClearSure: a fair queue for AI-guided video visits, and Stripe billing for exam packs.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- Interface icons used on this page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock-key" viewBox="0 0 256 256"><path fill="currentColor" d="M128 112a28 28 0 0 0-8 54.83V184a8 8 0 0 0 16 0v-17.17a28 28 0 0 0-8-54.83m0 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m80-72h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></symbol>
+  <symbol id="i-video-camera" viewBox="0 0 256 256"><path fill="currentColor" d="M251.77 73a8 8 0 0 0-8.21.39L208 97.05V72a16 16 0 0 0-16-16H32a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-25l35.56 23.71A8 8 0 0 0 248 184a8 8 0 0 0 8-8V80a8 8 0 0 0-4.23-7M192 184H32V72h160zm48-22.95l-32-21.33v-23.44L240 95Z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></symbol>
+  <symbol id="i-list" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8M40 72h176a8 8 0 0 0 0-16H40a8 8 0 0 0 0 16m176 112H40a8 8 0 0 0 0 16h176a8 8 0 0 0 0-16"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Poovarasan P</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#about">About</a>
+      <a class="cta" href="index.html#contact">Contact me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="case wrap">
+  <header>
+    <p class="meta">Healthcare, AI video visits</p>
+    <h1>ClearSure</h1>
+    <p class="lead">Patients complete a Good Faith Exam, the medical check before an aesthetic treatment, in an AI-guided video visit.</p>
+  </header>
+
+  <div class="split">
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Backend development, shared with one teammate</dd></div>
+      <div><dt>Technologies</dt><dd>Django, Django REST Framework, PostgreSQL, Redis, Celery, Stripe
+        <ul class="mini" aria-hidden="true">
+          <li><img src="assets/icons/django.svg" alt=""></li><li><img src="assets/icons/drf.svg" alt=""></li><li><img src="assets/icons/postgresql.svg" alt=""></li><li><img src="assets/icons/redis.svg" alt=""></li><li><img src="assets/icons/celery.svg" alt=""></li><li><img src="assets/icons/stripe.svg" alt=""></li>
+        </ul></dd></div>
+    </dl>
+
+    <div class="story">
+      <section>
+        <h2>The problem</h2>
+        <p>Only a limited number of video visits can run at once, and clinics pay for the exams they use. Patients need a fair turn, and clinics need correct bills.</p>
+      </section>
+      <section>
+        <h2>What I built</h2>
+        <ul class="did">
+          <li class="reveal"><span class="tile"><img src="assets/icons/postgresql.svg" alt=""></span><div><h3>A fair waiting queue</h3><p>When every slot is busy, patients wait and are admitted in order. If someone closes their browser, the slot is freed for the next person.</p></div></li>
+          <li class="reveal"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-lock-key"/></svg></span><div><h3>One visit, one screen</h3><p>A visit can be open in only one browser at a time. The patient can refresh, but a second person can’t take over the call.</p></div></li>
+          <li class="reveal"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-video-camera"/></svg></span><div><h3>Visits in the patient’s browser</h3><p>I moved the AI visit from a server process to the patient’s own browser. The backend issues short-lived access and streams the AI’s replies.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/stripe.svg" alt=""></span><div><h3>Exam packs and refunds</h3><p>Clinics buy prepaid packs through Stripe. I built the credits, auto-renewal, and full and partial refunds.</p></div></li>
+        </ul>
+      </section>
+      <section class="hard reveal">
+        <h2>Never charging a clinic twice</h2>
+        <p>A payment request can time out after Stripe has already taken the money. Simply trying again could charge the clinic twice.</p>
+        <p>Each payment attempt keeps its own idempotency key. If the answer never arrives, the backend asks Stripe what happened before it allows another attempt, and locks the invoice while it updates the result.</p>
+      </section>
+      <p class="fine">This page covers my own work. The code is private, and customer and security details are left out.</p>
+    </div>
+  </div>
+
+  <a class="next" href="healthcare-portal.html"><span>Next project<b>Cellexion Healthcare Portal</b></span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+</main>
+<footer class="wrap end"><p>Poovarasan P, Virudhunagar, Tamil Nadu, India</p><a href="#main">Back to top</a></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-tenant OKR SaaS Platform | Poovarasan P</title>
+  <meta name="description" content="My backend work on the Tasks, OKRs and Enforcement modules of a multi-tenant OKR platform at Intellius.">
+  <meta name="theme-color" content="#0b1122">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Multi-tenant OKR SaaS Platform | Poovarasan P">
+  <meta property="og:description" content="My backend work on the Tasks, OKRs and Enforcement modules.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- Interface icons used on this page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></symbol>
+  <symbol id="i-list" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8M40 72h176a8 8 0 0 0 0-16H40a8 8 0 0 0 0 16m176 112H40a8 8 0 0 0 0 16h176a8 8 0 0 0 0-16"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Poovarasan P</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#about">About</a>
+      <a class="cta" href="index.html#contact">Contact me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="case wrap">
+  <header>
+    <p class="meta">Built at Intellius <span class="status">In development</span></p>
+    <h1>Multi-tenant OKR SaaS Platform</h1>
+    <p class="lead">Organizations set objectives, track key results through check-ins and manage the tasks behind them.</p>
+  </header>
+
+  <div class="split">
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Sole backend developer on the Tasks, OKRs and Enforcement modules</dd></div>
+      <div><dt>Company</dt><dd>Intellius</dd></div>
+      <div><dt>Technologies</dt><dd>Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, AWS
+        <ul class="mini" aria-hidden="true">
+          <li><img src="assets/icons/python.svg" alt=""></li><li><img src="assets/icons/django.svg" alt=""></li><li><img src="assets/icons/drf.svg" alt=""></li><li><img src="assets/icons/postgresql.svg" alt=""></li><li><img src="assets/icons/redis.svg" alt=""></li><li><img src="assets/icons/celery.svg" alt=""></li><li><img src="assets/icons/aws.svg" alt=""></li>
+        </ul></dd></div>
+    </dl>
+
+    <div class="story">
+      <section>
+        <h2>The problem</h2>
+        <p>Goals, check-ins, tasks and enforcement rules all have to work together in one product. Because the platform is multi-tenant, each organization’s users must also reach only the data they are authorized to see.</p>
+      </section>
+      <section>
+        <h2>What I worked on</h2>
+        <ul class="did">
+          <li class="reveal"><span class="tile"><img src="assets/icons/django.svg" alt=""></span><div><h3>APIs for goals and tasks</h3><p>I designed and built Django REST Framework APIs for goal setting, key results, check-ins, task workflows and enforcement rules.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/postgresql.svg" alt=""></span><div><h3>Data models and performance</h3><p>I modeled the PostgreSQL schemas, then optimized ORM queries and added indexes and Redis caching. Response times on critical endpoints fell by about 70%.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/jwt.svg" alt=""></span><div><h3>Tenant and role access</h3><p>I implemented JWT authentication and role-based permissions, so each tenant and role can access only authorized OKR and task data.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/celery.svg" alt=""></span><div><h3>Background work</h3><p>I built Celery and Redis jobs to process long-running workflows asynchronously and make them more reliable.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/aws.svg" alt=""></span><div><h3>AWS integration</h3><p>I integrated Lambda, SQS, SNS, EventBridge, API Gateway and S3 for event-driven workflows.</p></div></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Result so far</h2>
+        <p>API response times are about 70% lower on critical endpoints. The platform is still in development.</p>
+        <p class="fine">This page describes my contribution only. It leaves out source code, customer information and internal architecture.</p>
+      </section>
+    </div>
+  </div>
+
+  <a class="next" href="medspa-emr.html"><span>Next project<b>MedSpa EMR</b></span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+</main>
+<footer class="wrap end"><p>Poovarasan P, Virudhunagar, Tamil Nadu, India</p><a href="#main">Back to top</a></footer>
+</body>
+</html>
