@@ -273,6 +273,14 @@ a.go:hover { text-decoration: underline; }
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 8vw, 7rem); }
 .about p { margin-top: 1.25rem; color: var(--muted); }
+.about a { color: var(--ink); text-decoration-color: var(--accent); }
+.about a:hover { color: var(--accent-text); }
+.got { grid-column: 1 / -1; }
+.got h3 { font-size: 1.25rem; font-weight: 650; }
+.got ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); margin-top: 1.5rem; }
+.got .i { width: 1.75rem; height: 1.75rem; color: var(--accent-text); }
+.got h4 { margin: 0.5rem 0 0; font-size: 1rem; font-weight: 600; }
+.got li p { margin-top: 0.3rem; }
 .edu li { display: grid; padding-top: 1.5rem; }
 .edu b { font-weight: 600; line-height: 1.35; }
 .edu span { color: var(--muted); }
@@ -327,6 +335,7 @@ html:not(.js) .copy { display: none; }
   .time::before, .time::after { left: 0.5rem; }
   .time > li { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-left: 2.75rem; }
   .time > li::before { left: 0; }
+  .got ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
   .facts { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .visual { padding-inline: 1rem; font-size: 0.875rem; }
@@ -344,6 +353,7 @@ html:not(.js) .copy { display: none; }
 @media (max-width: 44rem) {
   .hero, .cards, .about { grid-template-columns: minmax(0, 1fr); }
   .card { grid-row: auto; grid-template-rows: none; }
+  .about > :nth-child(2) { order: 1; }
   .hero { gap: 1.75rem; padding-top: 0.5rem; text-align: center; }
   .hero .lead { margin: 1rem auto 0; }
   .hero .actions, .social { justify-content: center; }
@@ -409,6 +419,11 @@ html:not(.js) .copy { display: none; }
   .about { gap: 2.5rem; }
   .about p { margin-top: 1rem; }
   .edu li { padding-top: 1rem; }
+  .got ul { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.1rem; }
+  .got li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.9rem; }
+  .got .i { grid-row: span 2; width: 1.5rem; height: 1.5rem; }
+  .got h4 { margin: 0; line-height: 1.5; }
+  .got li p { margin-top: 0.1rem; line-height: 1.5; }
   .contact { padding: 1.75rem 1.5rem; border-radius: 24px; }
   .contact .mail { font-size: clamp(0.8rem, 4.2vw, 1.25rem); }
   .contact .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1rem; }
