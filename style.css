@@ -79,6 +79,7 @@ LIGHT
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; color-scheme: var(--scheme); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 Geist, system-ui, sans-serif; overflow-x: clip; }
+.loadbar { position: fixed; inset: 0 auto auto 0; z-index: 40; width: 0; height: 3px; background: var(--accent); pointer-events: none; transform-origin: left; transition: width 0.12s linear; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
@@ -149,15 +150,22 @@ nav { display: flex; align-items: center; gap: 0.25rem; }
 @keyframes grow { from { transform: scaleY(0.2); opacity: 0; } }
 
 /* Scroll reveal (only when JavaScript is on) */
-.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0s); }
+.js .reveal { opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0s); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* Projects */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
 .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 0.75rem 1.75rem; }
 .card > :not(.visual) { margin-inline: clamp(0.75rem, 2vw, 1.25rem); }
-.card:hover { border-color: var(--accent); }
+.card { transition: border-color 0.25s, box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.card:hover { border-color: var(--accent); box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
 .visual { height: 13rem; border-radius: 16px; background: var(--card-2); padding: 1.25rem clamp(1rem, 3vw, 2rem); font-size: 0.9375rem; }
+.visual.shot { height: auto; padding: 0; overflow: hidden; aspect-ratio: 16 / 10; background: #0c0d0f; }
+.visual.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.card:hover .visual.shot img { transform: scale(1.035); }
+.shot { margin: 2rem 0 0; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.shot figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
 .visual b { font-weight: 600; }
 .tree { display: grid; grid-template-rows: 100%; grid-template-columns: auto minmax(1.5rem, 1fr) auto; align-items: center; }
 .chip { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); white-space: nowrap; }
@@ -302,7 +310,7 @@ html:not(.js) .copy { display: none; }
 .case > header { max-width: 52rem; }
 .case h1 { margin-top: 0.75rem; font-size: clamp(1.875rem, 3.8vw, 2.75rem); }
 .case .lead { margin-top: 1rem; }
-.split { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 3rem clamp(2rem, 7vw, 6rem); margin-top: 3.5rem; align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 3rem clamp(2rem, 7vw, 6rem); margin-top: 2.5rem; align-items: start; }
 .facts { position: sticky; top: 6.5rem; margin: 0; padding: 1.75rem; display: grid; gap: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .facts dt { color: var(--muted); font-size: 0.9375rem; }
 .facts dd { margin: 0.2rem 0 0; font-weight: 600; line-height: 1.4; }
@@ -375,6 +383,7 @@ html:not(.js) .copy { display: none; }
   .card { padding: 0.6rem 0.6rem 0.75rem; }
   .card > :not(.visual) { margin-inline: 0.65rem; }
   .visual { height: 10rem; padding: 0.9rem; }
+  .visual.shot { height: auto; padding: 0; }
   .chip { padding: 0.45rem 0.7rem; }
   .flow b { gap: 0.4rem; }
   .flow b span { width: 3.5rem; border-radius: 16px; }
@@ -469,8 +478,9 @@ html:not(.js) .copy { display: none; }
 /* Touch screens have no hover, so don't leave buttons and cards stuck in their hover look */
 @media (hover: none) {
   .btn:hover { translate: none; }
-  .card:hover { border-color: var(--line); }
+  .card:hover { border-color: var(--line); box-shadow: none; }
   .card:active { border-color: var(--accent); }
+  .card:hover .visual.shot img { transform: none; }
   .skills li:hover .tile { transform: none; }
 }
 
@@ -479,6 +489,9 @@ html:not(.js) .copy { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .js .wires { clip-path: none; }
+  .loadbar { display: none; }
+  .card:hover { box-shadow: none; }
+  .card:hover .visual.shot img { transform: none; }
   @view-transition { navigation: none; }
 }
 @media print { .js .reveal { opacity: 1; transform: none; } }

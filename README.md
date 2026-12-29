@@ -14,7 +14,7 @@ Double-click `index.html`.
 | Case studies | One file per project, such as `medspa-emr.html` or `clearsure.html` |
 | Colors, spacing, layout | `style.css` (colors are at the top, with three other color sets ready to swap in) |
 | Mobile menu, scroll effects, copy email | `script.js` |
-| Photo, logos, résumé | `assets/` |
+| Photo, logos, résumé, project screens | `assets/` |
 
 - **Add a skill:** put its logo in `assets/icons/`, then copy one of the `<li>` lines in the Skills section.
 - **Replace the résumé:** keep the file name `Poovarasan_P_Resume.pdf`. The current copy has the phone number removed, so remove it from the new one too.
