@@ -35,36 +35,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Fade sections in as they scroll into view; neighbours follow one another
-const seen = new IntersectionObserver(
-  (entries) =>
-    entries
-      .filter((e) => e.isIntersecting)
-      .forEach((e, n) => {
-        e.target.style.setProperty("--d", `${n * 0.08}s`);
-        e.target.classList.add("in");
-        seen.unobserve(e.target);
-      }),
-  { rootMargin: "18% 0px 18% 0px", threshold: 0.01 },
-);
-$$(".reveal").forEach((el) => seen.observe(el));
-
-// If a block is already on screen, don't leave it hidden
-const showVisible = () => {
-  $$(".reveal:not(.in)").forEach((el) => {
-    const box = el.getBoundingClientRect();
-    if (box.top < innerHeight * 1.15) {
-      el.classList.add("in");
-      seen.unobserve(el);
-    }
-  });
-};
-showVisible();
-addEventListener("load", showVisible, { once: true });
-addEventListener("scroll", () => {
-  setBar();
-  showVisible();
-}, { passive: true });
+addEventListener("scroll", setBar, { passive: true });
 
 // Highlight the current section in the menu
 const links = $$('#nav a[href^="#"]:not(.cta)');
