@@ -74,6 +74,12 @@
         </ul>
       </section>
       <section class="hard reveal">
+        <h2>Two patients, one open slot</h2>
+        <p><b>Challenge.</b> Two people can press Book on the same free time. If both requests only check that the slot looks free, both can succeed and the clinic has a double booking.</p>
+        <p><b>Decision.</b> The booking is made under a database lock. The second request waits, then sees that the slot is already taken and is refused.</p>
+        <p><b>Tradeoff.</b> The second patient waits a moment and may need to pick another time. That is better than confirming two visits for one slot. The public booking demo in this repository shows the same lock, and the same request key, with tests.</p>
+      </section>
+      <section class="hard reveal">
         <h2>Keeping lists fast as clinics grow</h2>
         <p>List pages ran extra database queries for every row. Nobody notices with five patients, but a busy clinic would.</p>
         <p>I loaded related records in bulk, trimmed the responses and added indexes. Then I wrote tests that load a list, add more rows and load it again. If the number of queries goes up, the test fails.</p>

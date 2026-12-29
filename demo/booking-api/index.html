@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking API demo | Poovarasan P</title>
+  <meta name="description" content="A small Django booking API with setup steps, API notes and tests.">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    main { padding-block: 3rem 4rem; }
+    pre { margin-top: 0.8rem; padding: 1rem 1.1rem; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--ink); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
+    .story section + section { margin-top: 2.25rem; }
+    .back { display: inline-flex; margin-bottom: 1.5rem; color: var(--accent-text); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+<main class="wrap case">
+  <a class="back" href="../../index.html#projects">Back to projects</a>
+  <header>
+    <p class="meta">Public demo</p>
+    <h1>Booking API</h1>
+    <p class="lead">A small independent Django API. It is not the source code of the clinic products. It shows one backend approach: book a free slot once, and treat a repeated request as the same booking.</p>
+  </header>
+
+  <div class="story">
+    <section>
+      <h2>What it does</h2>
+      <p><code>GET /api/slots/</code> lists appointment slots.</p>
+      <p><code>POST /api/bookings/</code> books one slot. The request must send an <code>Idempotency-Key</code> header.</p>
+      <p>The slot row is locked while the booking is saved, so two patients cannot take the same slot. If the same key is sent again, the API returns the original booking instead of creating another one.</p>
+    </section>
+
+    <section>
+      <h2>Setup</h2>
+      <pre><code>cd demo/booking-api
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py shell -c "from bookings.models import Slot; from django.utils import timezone; from datetime import timedelta; Slot.objects.create(starts_at=timezone.now()+timedelta(days=1))"
+python manage.py runserver</code></pre>
+    </section>
+
+    <section>
+      <h2>Try it</h2>
+      <pre><code>curl http://127.0.0.1:8000/api/slots/
+curl -X POST http://127.0.0.1:8000/api/bookings/ \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: demo-1" \
+  -d '{"slot_id": 1, "patient_name": "Alex Rivera"}'</code></pre>
+      <p>Send the same <code>POST</code> again with <code>Idempotency-Key: demo-1</code>. The second response returns the same booking. A different key for that slot returns <code>409</code>.</p>
+    </section>
+
+    <section>
+      <h2>Tests</h2>
+      <pre><code>python manage.py test</code></pre>
+      <p>The tests cover listing slots, a successful booking, a second patient being refused, a retry with the same key, and a missing key.</p>
+    </section>
+
+    <section class="hard">
+      <h2>Tradeoff</h2>
+      <p>The lock makes the second request wait until the first booking finishes. That short wait is the cost of refusing a double booking.</p>
+    </section>
+
+    <p class="fine">Source files and the fuller notes are in this folder, including <a href="README.md">README.md</a>.</p>
+  </div>
+</main>
+</body>
+</html>

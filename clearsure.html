@@ -77,8 +77,9 @@
       </section>
       <section class="hard reveal">
         <h2>Never charging a clinic twice</h2>
-        <p>A payment request can time out after Stripe has already taken the money. Simply trying again could charge the clinic twice.</p>
-        <p>Each payment attempt keeps its own idempotency key. If the answer never arrives, the backend asks Stripe what happened before it allows another attempt, and locks the invoice while it updates the result.</p>
+        <p><b>Challenge.</b> A payment request can time out after Stripe has already taken the money. The clinic sees a failure, tries again, and could be charged twice.</p>
+        <p><b>Decision.</b> Each payment attempt keeps its own idempotency key. If the answer never arrives, the backend asks Stripe what happened before it allows another attempt, and locks the invoice while it updates the result.</p>
+        <p><b>Tradeoff.</b> A retry is slower, because the backend checks Stripe first. That extra check is cheaper than a second charge, and the clinic gets one clear result instead of two payments.</p>
       </section>
       <p class="fine">This page covers my own work. The code is private, and customer and security details are left out.</p>
     </div>

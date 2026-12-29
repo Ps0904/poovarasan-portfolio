@@ -103,6 +103,8 @@
   <!-- ===== PROJECTS ===== -->
   <section id="projects" class="wrap block">
     <h2 class="reveal">Projects</h2>
+    <p class="lead">Three projects show the main backend work. The other three are listed below, with the full notes on each project page.</p>
+    <p class="demo-link"><a href="demo/booking-api/">Public booking API demo</a> — a small Django project with setup steps, API notes and tests.</p>
     <div class="cards">
       <article class="card reveal">
         <div class="media">
@@ -120,7 +122,7 @@
         <p class="meta">Built at Intellius <span class="status">In development</span></p>
         <h3><a href="okr-platform.html">Multi-tenant OKR SaaS Platform</a></h3>
         <p class="sum">Organizations set objectives, track key results through check-ins and manage the tasks behind them.</p>
-        <p class="part"><b>My part</b>I was the only backend developer on Tasks, OKRs and Enforcement. Query tuning, indexes and Redis caching cut critical response times by about 70%.</p>
+        <p class="part"><b>My part</b>I was the only backend developer on Tasks, OKRs and Enforcement.</p>
         <div class="foot">
           <ul class="mini" aria-label="Technologies">
             <li><img src="assets/icons/python.svg" alt="Python" title="Python"></li>
@@ -131,7 +133,7 @@
             <li><img src="assets/icons/celery.svg" alt="Celery" title="Celery"></li>
             <li><img src="assets/icons/aws.svg" alt="AWS" title="AWS"></li>
           </ul>
-          <span class="go" aria-hidden="true">Case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          <a class="go" href="okr-platform.html">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </article>
 
@@ -145,7 +147,7 @@
         <p class="meta">Healthcare SaaS</p>
         <h3><a href="medspa-emr.html">MedSpa EMR</a></h3>
         <p class="sum">Clinics run their day here: patient records, appointments, clinical notes, forms and payments.</p>
-        <p class="part"><b>My part</b>I streamed AI-drafted notes with server-sent events, used database locks to stop double bookings, and wrote tests that catch slow list queries.</p>
+        <p class="part"><b>My part</b>I built live AI notes, clinic sign-in, and booking that cannot take the same slot twice.</p>
         <div class="foot">
           <ul class="mini" aria-label="Technologies">
             <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
@@ -156,7 +158,7 @@
             <li><img src="assets/icons/stripe.svg" alt="Stripe" title="Stripe"></li>
             <li><img src="assets/icons/claude.svg" alt="Claude API" title="Claude API"></li>
           </ul>
-          <span class="go" aria-hidden="true">Case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          <a class="go" href="medspa-emr.html">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </article>
 
@@ -171,7 +173,7 @@
         <p class="meta">Healthcare, AI video visits</p>
         <h3><a href="clearsure.html">ClearSure</a></h3>
         <p class="sum">Patients complete a Good Faith Exam, the medical check before an aesthetic treatment, in an AI-guided video visit.</p>
-        <p class="part"><b>My part</b>I built a first-come, first-served visit queue on PostgreSQL row locks, and Stripe billing with idempotency keys to prevent double charges.</p>
+        <p class="part"><b>My part</b>I built the visit queue and Stripe billing that does not charge a clinic twice.</p>
         <div class="foot">
           <ul class="mini" aria-label="Technologies">
             <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
@@ -181,80 +183,31 @@
             <li><img src="assets/icons/celery.svg" alt="Celery" title="Celery"></li>
             <li><img src="assets/icons/stripe.svg" alt="Stripe" title="Stripe"></li>
           </ul>
-          <span class="go" aria-hidden="true">Case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          <a class="go" href="clearsure.html">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </article>
-
-      <article class="card reveal">
-        <div class="media">
-          <div class="visual flow" aria-hidden="true">
-            <b><span><svg class="i" aria-hidden="true"><use href="#i-user-plus"/></svg></span>Onboarding</b>
-            <b><span><svg class="i" aria-hidden="true"><use href="#i-video-camera"/></svg></span>Video</b>
-            <b><span><svg class="i" aria-hidden="true"><use href="#i-chat-circle-text"/></svg></span>Messaging</b>
-          </div>
-          <img class="preview" src="assets/projects/cellexion.jpg" width="1440" height="900" alt="Cellexion Health portal dashboard with exam invite totals and a patient invite table" decoding="async">
-        </div>
-        <p class="meta">White-label healthcare</p>
-        <h3><a href="healthcare-portal.html">Cellexion Healthcare Portal</a></h3>
-        <p class="sum">A portal covering patient onboarding, appointments, video consultation, messaging and clinical workflows.</p>
-        <p class="part"><b>My part</b>I built the patient onboarding APIs, and worked on the backend for video consultation, messaging and AWS integration.</p>
-        <div class="foot">
-          <ul class="mini" aria-label="Technologies">
-            <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
-            <li><img src="assets/icons/drf.svg" alt="Django REST Framework" title="Django REST Framework"></li>
-            <li><img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"></li>
-            <li><img src="assets/icons/aws.svg" alt="AWS" title="AWS"></li>
-          </ul>
-          <span class="go" aria-hidden="true">Case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="media">
-          <div class="visual alert" aria-hidden="true">
-            <b class="chip"><svg class="i" aria-hidden="true"><use href="#i-buildings"/></svg>Med spa</b><b class="ring"><svg class="i" aria-hidden="true"><use href="#i-siren"/></svg></b><b class="chip"><svg class="i" aria-hidden="true"><use href="#i-signature"/></svg>Physician</b>
-          </div>
-          <img class="preview" src="assets/projects/adverse.jpg" width="1440" height="900" alt="Cellexion adverse reaction dashboard with review queue, emergent cases and med spa overview" decoding="async">
-        </div>
-        <p class="meta">Healthcare, patient safety</p>
-        <h3><a href="adverse-reactions.html">Adverse Reaction Reporting</a></h3>
-        <p class="sum">A med spa reports a patient’s reaction to a treatment, and a physician reviews the case and signs the note.</p>
-        <p class="part"><b>My part</b>I added one-time emergency alerts, streamed AI drafting, S3 file storage, and JWT middleware that records who made each change.</p>
-        <div class="foot">
-          <ul class="mini" aria-label="Technologies">
-            <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
-            <li><img src="assets/icons/drf.svg" alt="Django REST Framework" title="Django REST Framework"></li>
-            <li><img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"></li>
-            <li><img src="assets/icons/s3.svg" alt="Amazon S3" title="Amazon S3"></li>
-            <li><img src="assets/icons/claude.svg" alt="Claude API" title="Claude API"></li>
-          </ul>
-          <span class="go" aria-hidden="true">Case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="media">
-          <div class="visual screens" aria-hidden="true"><span></span><span></span></div>
-          <img class="preview" src="assets/projects/tracker.jpg" width="1440" height="900" alt="Intellius Attendance dashboard with online staff, attendance breakdown and leave reviews" decoding="async">
-        </div>
-        <p class="meta">Self project</p>
-        <h3><a href="intellius-tracker.html">Intellius Tracker</a></h3>
-        <p class="sum">Tracks a team’s work hours, attendance and leave, with a desktop app for Windows, macOS and Linux.</p>
-        <p class="part"><b>My part</b>I wrote the first version of the API, offline sync that avoids counting hours twice, and multi-monitor capture in the Electron app.</p>
-        <div class="foot">
-          <ul class="mini" aria-label="Technologies">
-            <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
-            <li><img src="assets/icons/drf.svg" alt="Django REST Framework" title="Django REST Framework"></li>
-            <li><img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"></li>
-            <li><img src="assets/icons/redis.svg" alt="Redis" title="Redis"></li>
-            <li><img src="assets/icons/electron.svg" alt="Electron" title="Electron"></li>
-            <li><img src="assets/icons/typescript.svg" alt="TypeScript" title="TypeScript"></li>
-          </ul>
-          <span class="go" aria-hidden="true">Case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </div>
-      </article>
-
     </div>
+
+    <ul class="more">
+      <li>
+        <a href="healthcare-portal.html">
+          <span><b>Cellexion Healthcare Portal</b><small>White-label healthcare: onboarding, video consultation and messaging.</small></span>
+          <span class="go">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="adverse-reactions.html">
+          <span><b>Adverse Reaction Reporting</b><small>Healthcare safety: a med spa reports a reaction and a physician reviews it.</small></span>
+          <span class="go">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="intellius-tracker.html">
+          <span><b>Intellius Tracker</b><small>Self project: work hours, attendance, leave and a desktop app.</small></span>
+          <span class="go">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </li>
+    </ul>
   </section>
 
   <!-- ===== EXPERIENCE ===== -->
@@ -268,8 +221,8 @@
           <h3>Python Backend Developer</h3>
           <p class="gist">I own the backend for three modules of a multi-tenant OKR platform: Tasks, OKRs and Enforcement.</p>
           <ul class="wins">
-            <li class="stat"><strong>~70%</strong><p>lower response times on critical endpoints, from query optimization, indexing and Redis caching</p></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><h4>Product APIs</h4><p>Goal setting, key results, check-ins, task workflows and enforcement rules, built with Django REST Framework.</p></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><h4>Query work</h4><p>PostgreSQL models, ORM query changes, indexes and Redis caching on the critical endpoints.</p></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg><h4>Tenant security</h4><p>JWT sign-in and role-based permissions, so each tenant and role reaches only authorized data.</p></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg><h4>Background and cloud work</h4><p>Celery jobs for long workflows, and AWS Lambda, SQS, SNS, EventBridge, API Gateway and S3 for events.</p></li>
           </ul>
@@ -389,17 +342,6 @@
       <ul class="edu">
         <li><b>MBA, Logistics &amp; Supply Chain Management</b><span>Presidency University</span><span>2020 – 2022</span></li>
         <li><b>B.Sc., Computer Science</b><span>The American College</span><span>2017 – 2020</span></li>
-      </ul>
-    </div>
-    <div class="reveal got">
-      <h3>What I’ve achieved</h3>
-      <ul>
-        <li><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><h4>Faster APIs</h4><p>Cut response times by about 70% on critical endpoints of the <a href="okr-platform.html">OKR platform</a>.</p></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-credit-card"/></svg><h4>Safer payments</h4><p>Built Stripe packs, auto-renewal and refunds for <a href="clearsure.html">ClearSure</a>, with protection against charging a clinic twice.</p></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg><h4>Live AI features</h4><p>Streamed AI-drafted notes to the screen in <a href="medspa-emr.html">MedSpa EMR</a> and <a href="adverse-reactions.html">Adverse Reaction Reporting</a>.</p></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-users-three"/></svg><h4>Fair queues and bookings</h4><p>Patients join <a href="clearsure.html">ClearSure</a> visits in order, and two people can’t book the same <a href="medspa-emr.html">MedSpa EMR</a> slot.</p></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg><h4>Secure sign-in</h4><p>Added Google sign-in and two-factor authentication to <a href="medspa-emr.html">MedSpa EMR</a>, and role-based access to the <a href="okr-platform.html">OKR platform</a>.</p></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-desktop"/></svg><h4>Work that survives going offline</h4><p>Helped <a href="intellius-tracker.html">Intellius Tracker</a> sync hours recorded without a network, without counting them twice.</p></li>
       </ul>
     </div>
   </section>

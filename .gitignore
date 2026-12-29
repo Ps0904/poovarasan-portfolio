@@ -1,2 +1,5 @@
 .mockups/
 .DS_Store
+demo/booking-api/.venv/
+demo/booking-api/db.sqlite3
+demo/booking-api/**/__pycache__/

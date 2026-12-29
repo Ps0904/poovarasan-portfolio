@@ -12,6 +12,7 @@ Double-click `index.html`.
 | --- | --- |
 | Text on the home page | `index.html` (each section is labelled with a comment) |
 | Case studies | One file per project, such as `medspa-emr.html` or `clearsure.html` |
+| Public booking demo | `demo/booking-api/` and `demo/booking-api/index.html` |
 | Colors, spacing, layout | `style.css` (colors are at the top, with three other color sets ready to swap in) |
 | Mobile menu, scroll effects, copy email | `script.js` |
 | Photo, logos, résumé, project screens | `assets/` |

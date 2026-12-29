@@ -69,17 +69,18 @@
         <h2>What I worked on</h2>
         <ul class="did">
           <li class="reveal"><span class="tile"><img src="assets/icons/django.svg" alt=""></span><div><h3>APIs for goals and tasks</h3><p>I designed and built Django REST Framework APIs for goal setting, key results, check-ins, task workflows and enforcement rules.</p></div></li>
-          <li class="reveal"><span class="tile"><img src="assets/icons/postgresql.svg" alt=""></span><div><h3>Data models and performance</h3><p>I modeled the PostgreSQL schemas, then optimized ORM queries and added indexes and Redis caching. Response times on critical endpoints fell by about 70%.</p></div></li>
+          <li class="reveal"><span class="tile"><img src="assets/icons/postgresql.svg" alt=""></span><div><h3>Data models and performance</h3><p>I modeled the PostgreSQL schemas, then optimized ORM queries and added indexes and Redis caching on the critical endpoints.</p></div></li>
           <li class="reveal"><span class="tile"><img src="assets/icons/jwt.svg" alt=""></span><div><h3>Tenant and role access</h3><p>I implemented JWT authentication and role-based permissions, so each tenant and role can access only authorized OKR and task data.</p></div></li>
           <li class="reveal"><span class="tile"><img src="assets/icons/celery.svg" alt=""></span><div><h3>Background work</h3><p>I built Celery and Redis jobs to process long-running workflows asynchronously and make them more reliable.</p></div></li>
           <li class="reveal"><span class="tile"><img src="assets/icons/aws.svg" alt=""></span><div><h3>AWS integration</h3><p>I integrated Lambda, SQS, SNS, EventBridge, API Gateway and S3 for event-driven workflows.</p></div></li>
         </ul>
       </section>
-      <section>
-        <h2>Result so far</h2>
-        <p>API response times are about 70% lower on critical endpoints. The platform is still in development.</p>
-        <p class="fine">This page describes my contribution only. It leaves out source code, customer information and internal architecture.</p>
+      <section class="hard">
+        <h2>What I can show about speed</h2>
+        <p>The slow part was repeated database work on critical endpoints. I changed the queries, added indexes and cached reads that were asked for again and again.</p>
+        <p>The platform is still in development. The code and the production timings are private, so this page does not quote a response-time figure.</p>
       </section>
+      <p class="fine">This page describes my contribution only. It leaves out source code, customer information and internal architecture.</p>
     </div>
   </div>
 
