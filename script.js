@@ -5,16 +5,16 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 // Match the phone browser bar to the page color
 $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
 
-// Thin progress line while the page scrolls
+// Thin progress line that follows the scroll position
 const bar = document.createElement("div");
 bar.className = "loadbar";
 bar.setAttribute("aria-hidden", "true");
 document.body.prepend(bar);
 const setBar = () => {
   const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.width = max > 0 ? `${(scrollY / max) * 100}%` : "0%";
+  const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+  bar.style.transform = `scaleX(${p})`;
 };
-addEventListener("scroll", setBar, { passive: true });
 addEventListener("resize", setBar);
 setBar();
 
@@ -36,33 +36,35 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Fade sections in as they scroll into view; neighbours follow one another
-const reveals = $$(".reveal");
-const showReveal = (el, n = 0) => {
-  if (el.classList.contains("in")) return;
-  el.style.setProperty("--d", `${n * 0.08}s`);
-  el.classList.add("in");
-};
-const revealVisible = () => {
-  reveals.forEach((el, n) => {
-    const box = el.getBoundingClientRect();
-    if (box.top < innerHeight * 0.92 && box.bottom > 40) showReveal(el, n % 3);
-  });
-};
 const seen = new IntersectionObserver(
   (entries) =>
     entries
       .filter((e) => e.isIntersecting)
       .forEach((e, n) => {
-        showReveal(e.target, n);
+        e.target.style.setProperty("--d", `${n * 0.08}s`);
+        e.target.classList.add("in");
         seen.unobserve(e.target);
       }),
-  { rootMargin: "0px 0px -8% 0px" },
+  { rootMargin: "18% 0px 18% 0px", threshold: 0.01 },
 );
-reveals.forEach((el) => seen.observe(el));
-if (innerHeight) revealVisible();
-else reveals.forEach((el, n) => showReveal(el, n));
-addEventListener("scroll", revealVisible, { passive: true });
-addEventListener("resize", revealVisible);
+$$(".reveal").forEach((el) => seen.observe(el));
+
+// If a block is already on screen, don't leave it hidden
+const showVisible = () => {
+  $$(".reveal:not(.in)").forEach((el) => {
+    const box = el.getBoundingClientRect();
+    if (box.top < innerHeight * 1.15) {
+      el.classList.add("in");
+      seen.unobserve(el);
+    }
+  });
+};
+showVisible();
+addEventListener("load", showVisible, { once: true });
+addEventListener("scroll", () => {
+  setBar();
+  showVisible();
+}, { passive: true });
 
 // Highlight the current section in the menu
 const links = $$('#nav a[href^="#"]:not(.cta)');

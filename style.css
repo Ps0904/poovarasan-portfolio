@@ -79,7 +79,7 @@ LIGHT
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; color-scheme: var(--scheme); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 Geist, system-ui, sans-serif; overflow-x: clip; }
-.loadbar { position: fixed; inset: 0 auto auto 0; z-index: 40; width: 0; height: 3px; background: var(--accent); pointer-events: none; transform-origin: left; transition: width 0.12s linear; }
+.loadbar { position: fixed; inset: 0 auto auto 0; z-index: 40; width: 100%; height: 3px; background: var(--accent); pointer-events: none; transform: scaleX(0); transform-origin: left; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
@@ -150,19 +150,18 @@ nav { display: flex; align-items: center; gap: 0.25rem; }
 @keyframes grow { from { transform: scaleY(0.2); opacity: 0; } }
 
 /* Scroll reveal (only when JavaScript is on) */
-.js .reveal { opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0s); }
+.js .reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0s); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* Projects */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
 .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 0.75rem 1.75rem; }
-.card > :not(.visual) { margin-inline: clamp(0.75rem, 2vw, 1.25rem); }
+.card > :not(.media) { margin-inline: clamp(0.75rem, 2vw, 1.25rem); }
 .card { transition: border-color 0.25s, box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 .card:hover { border-color: var(--accent); box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
-.visual { height: 13rem; border-radius: 16px; background: var(--card-2); padding: 1.25rem clamp(1rem, 3vw, 2rem); font-size: 0.9375rem; }
-.visual.shot { height: auto; padding: 0; overflow: hidden; aspect-ratio: 16 / 10; background: #0c0d0f; }
-.visual.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.card:hover .visual.shot img { transform: scale(1.035); }
+.media { display: grid; gap: 0.65rem; }
+.visual { height: 11.5rem; overflow: hidden; border-radius: 16px; background: var(--card-2); padding: 1.1rem clamp(0.9rem, 2.4vw, 1.6rem); font-size: 0.9375rem; }
+.preview { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 16px; background: #0c0d0f; }
 .shot { margin: 2rem 0 0; }
 .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .shot figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
@@ -381,9 +380,8 @@ html:not(.js) .copy { display: none; }
 
   .cards { margin-top: 1.5rem; gap: 1rem; }
   .card { padding: 0.6rem 0.6rem 0.75rem; }
-  .card > :not(.visual) { margin-inline: 0.65rem; }
+  .card > :not(.media) { margin-inline: 0.65rem; }
   .visual { height: 10rem; padding: 0.9rem; }
-  .visual.shot { height: auto; padding: 0; }
   .chip { padding: 0.45rem 0.7rem; }
   .flow b { gap: 0.4rem; }
   .flow b span { width: 3.5rem; border-radius: 16px; }
@@ -480,7 +478,6 @@ html:not(.js) .copy { display: none; }
   .btn:hover { translate: none; }
   .card:hover { border-color: var(--line); box-shadow: none; }
   .card:active { border-color: var(--accent); }
-  .card:hover .visual.shot img { transform: none; }
   .skills li:hover .tile { transform: none; }
 }
 
@@ -491,7 +488,6 @@ html:not(.js) .copy { display: none; }
   .js .wires { clip-path: none; }
   .loadbar { display: none; }
   .card:hover { box-shadow: none; }
-  .card:hover .visual.shot img { transform: none; }
   @view-transition { navigation: none; }
 }
 @media print { .js .reveal { opacity: 1; transform: none; } }
