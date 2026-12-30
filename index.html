@@ -103,7 +103,7 @@
   <!-- ===== PROJECTS ===== -->
   <section id="projects" class="wrap block">
     <h2 class="reveal">Projects</h2>
-    <p class="lead">Three projects show the main backend work. The other three are listed below, with the full notes on each project page.</p>
+    <p class="lead">Each card shows how the product works and a screen from it. Open a case study for the backend work I did.</p>
     <p class="demo-link"><a href="demo/booking-api/">Public booking API demo</a> — a small Django project with setup steps, API notes and tests.</p>
     <div class="cards">
       <article class="card reveal">
@@ -186,28 +186,76 @@
           <a class="go" href="clearsure.html">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </article>
-    </div>
 
-    <ul class="more">
-      <li>
-        <a href="healthcare-portal.html">
-          <span><b>Cellexion Healthcare Portal</b><small>White-label healthcare: onboarding, video consultation and messaging.</small></span>
-          <span class="go">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a href="adverse-reactions.html">
-          <span><b>Adverse Reaction Reporting</b><small>Healthcare safety: a med spa reports a reaction and a physician reviews it.</small></span>
-          <span class="go">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a href="intellius-tracker.html">
-          <span><b>Intellius Tracker</b><small>Self project: work hours, attendance, leave and a desktop app.</small></span>
-          <span class="go">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
-        </a>
-      </li>
-    </ul>
+      <article class="card reveal">
+        <div class="media">
+          <div class="visual flow" aria-hidden="true">
+            <b><span><svg class="i" aria-hidden="true"><use href="#i-user-plus"/></svg></span>Onboarding</b>
+            <b><span><svg class="i" aria-hidden="true"><use href="#i-video-camera"/></svg></span>Video</b>
+            <b><span><svg class="i" aria-hidden="true"><use href="#i-chat-circle-text"/></svg></span>Messaging</b>
+          </div>
+          <img class="preview" src="assets/projects/cellexion.jpg" width="1440" height="900" alt="Cellexion Health portal dashboard with exam invite totals and a patient invite table" decoding="async">
+        </div>
+        <p class="meta">White-label healthcare</p>
+        <h3><a href="healthcare-portal.html">Cellexion Healthcare Portal</a></h3>
+        <p class="sum">A portal covering patient onboarding, appointments, video consultation, messaging and clinical workflows.</p>
+        <p class="part"><b>My part</b>I built onboarding APIs, and worked on the backend for video consultation, messaging and AWS integration.</p>
+        <div class="foot">
+          <ul class="mini" aria-label="Technologies">
+            <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
+            <li><img src="assets/icons/drf.svg" alt="Django REST Framework" title="Django REST Framework"></li>
+            <li><img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"></li>
+            <li><img src="assets/icons/aws.svg" alt="AWS" title="AWS"></li>
+          </ul>
+          <a class="go" href="healthcare-portal.html">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="media">
+          <div class="visual alert" aria-hidden="true">
+            <b class="chip"><svg class="i" aria-hidden="true"><use href="#i-buildings"/></svg>Med spa</b><b class="ring"><svg class="i" aria-hidden="true"><use href="#i-siren"/></svg></b><b class="chip"><svg class="i" aria-hidden="true"><use href="#i-signature"/></svg>Physician</b>
+          </div>
+          <img class="preview" src="assets/projects/adverse.jpg" width="1440" height="900" alt="Adverse reaction dashboard with review queue, emergent cases and med spa overview" decoding="async">
+        </div>
+        <p class="meta">Healthcare, patient safety</p>
+        <h3><a href="adverse-reactions.html">Adverse Reaction Reporting</a></h3>
+        <p class="sum">A med spa reports a patient’s reaction to a treatment, and a physician reviews the case and signs the note.</p>
+        <p class="part"><b>My part</b>I added emergency alerts, live AI drafting, secure file storage and an audit trail of who changed what.</p>
+        <div class="foot">
+          <ul class="mini" aria-label="Technologies">
+            <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
+            <li><img src="assets/icons/drf.svg" alt="Django REST Framework" title="Django REST Framework"></li>
+            <li><img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"></li>
+            <li><img src="assets/icons/s3.svg" alt="Amazon S3" title="Amazon S3"></li>
+            <li><img src="assets/icons/claude.svg" alt="Claude API" title="Claude API"></li>
+          </ul>
+          <a class="go" href="adverse-reactions.html">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="media">
+          <div class="visual screens" aria-hidden="true"><span></span><span></span></div>
+          <img class="preview" src="assets/projects/tracker.jpg" width="1440" height="900" alt="Intellius Attendance dashboard with online staff, attendance breakdown and leave reviews" decoding="async">
+        </div>
+        <p class="meta">Self project</p>
+        <h3><a href="intellius-tracker.html">Intellius Tracker</a></h3>
+        <p class="sum">Tracks a team’s work hours, attendance and leave, with a desktop app for Windows, macOS and Linux.</p>
+        <p class="part"><b>My part</b>I wrote the first version of the API, then solved the desktop app’s multi-monitor capture and sign-in problems.</p>
+        <div class="foot">
+          <ul class="mini" aria-label="Technologies">
+            <li><img src="assets/icons/django.svg" alt="Django" title="Django"></li>
+            <li><img src="assets/icons/drf.svg" alt="Django REST Framework" title="Django REST Framework"></li>
+            <li><img src="assets/icons/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"></li>
+            <li><img src="assets/icons/redis.svg" alt="Redis" title="Redis"></li>
+            <li><img src="assets/icons/electron.svg" alt="Electron" title="Electron"></li>
+            <li><img src="assets/icons/typescript.svg" alt="TypeScript" title="TypeScript"></li>
+          </ul>
+          <a class="go" href="intellius-tracker.html">Read case study <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- ===== EXPERIENCE ===== -->
